@@ -136,7 +136,7 @@ Return Response
 * Java 21
 * Spring Boot
 * LangChain4j
-* Gemini API
+* Gemini on Google Cloud Vertex AI
 * Qdrant
 * Maven
 * Google Cloud Run
