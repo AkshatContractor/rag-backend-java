@@ -7,7 +7,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.6</version>
+		<version>4.2.1</version>
 		<relativePath/>
 	</parent>
 
@@ -61,7 +61,7 @@
 
 		<dependency>
 			<groupId>dev.langchain4j</groupId>
-			<artifactId>langchain4j-spring-boot-starter</artifactId>
+			<artifactId>langchain4j-spring-boot4-starter</artifactId>
 			<version>${langchain4j.spring-boot.version}</version>
 		</dependency>
 
@@ -69,6 +69,13 @@
 			<groupId>dev.langchain4j</groupId>
 			<artifactId>langchain4j-google-ai-gemini</artifactId>
 			<version>${langchain4j.version}</version>
+		</dependency>
+
+		<!-- Google login for Vertex AI (used instead of an API key) -->
+		<dependency>
+			<groupId>com.google.auth</groupId>
+			<artifactId>google-auth-library-oauth2-http</artifactId>
+			<version>1.61.0</version>
 		</dependency>
 
 		<!-- Source: https://mvnrepository.com/artifact/dev.langchain4j/langchain4j-document-parser-apache-pdfbox -->
@@ -118,14 +125,14 @@
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-aop</artifactId>
+			<artifactId>spring-boot-starter-aspectj</artifactId>
 		</dependency>
 
 		<!-- Resilience4j -->
 		<dependency>
 			<groupId>io.github.resilience4j</groupId>
-			<artifactId>resilience4j-spring-boot3</artifactId>
-			<version>2.2.0</version>
+			<artifactId>resilience4j-spring-boot4</artifactId>
+			<version>2.4.0</version>
 		</dependency>
 
 		<!-- Test -->
@@ -170,7 +177,20 @@
 				<groupId>com.google.cloud.tools</groupId>
 				<artifactId>jib-maven-plugin</artifactId>
 				<version>3.4.4</version>
+				<dependencies>
+					<!-- Keeps spring-boot-devtools (a local development tool) out of the live image -->
+					<dependency>
+						<groupId>com.google.cloud.tools</groupId>
+						<artifactId>jib-spring-boot-extension-maven</artifactId>
+						<version>0.1.0</version>
+					</dependency>
+				</dependencies>
 				<configuration>
+					<pluginExtensions>
+						<pluginExtension>
+							<implementation>com.google.cloud.tools.jib.maven.extension.springboot.JibSpringBootExtension</implementation>
+						</pluginExtension>
+					</pluginExtensions>
 					<from>
 						<image>eclipse-temurin:21-jre-jammy</image>
 					</from>
